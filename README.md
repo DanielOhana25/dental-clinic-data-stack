@@ -12,9 +12,9 @@ Python (Faker) → CSV → Snowflake RAW → dbt (staging → intermediate → m
 ## Lancer le projet
 
 ```bash
-python -m venv .venv
+py -m venv .venv                # Windows (macOS/Linux : python3 -m venv .venv)
 .venv\Scripts\activate          # Windows  (macOS/Linux : source .venv/bin/activate)
-pip install -r requirements.txt
+pip install -r requirements.txt   # faker + dbt v2
 python scripts/generate_data.py # écrit les 5 CSV dans data/raw/
 ```
 
