@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_praticiens
+    description: Un praticien du cabinet, une ligne par praticien.
+    columns:
+      - name: praticien_id
+        data_tests:
+          - unique
+          - not_null

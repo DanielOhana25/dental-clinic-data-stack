@@ -1,0 +1,10 @@
+# Connexion dbt -> base de données.
+# Semaine 1 : DuckDB en local (un simple fichier, sans compte).
+# Semaine 2 : on ajoutera une cible "snowflake" ici, le SQL ne change presque pas.
+cabinet:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/cabinet.duckdb"
+      threads: 4

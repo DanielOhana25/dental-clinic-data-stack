@@ -1,0 +1,15 @@
+name: cabinet
+version: "1.0.0"
+profile: cabinet
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  cabinet:
+    staging:
+      +materialized: view   # staging = simples vues, rien n'est stocké
+
+seeds:
+  cabinet:
+    +schema: raw            # les CSV atterrissent dans un schéma "raw"

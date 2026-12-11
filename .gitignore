@@ -8,3 +8,7 @@ dbt/dbt_packages/
 airflow/logs/
 airflow/config/
 airflow/plugins/
+data/*.duckdb
+data/*.duckdb.wal
+dbt/seeds/*.csv
+dbt/target/
