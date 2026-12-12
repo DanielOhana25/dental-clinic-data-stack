@@ -3,12 +3,11 @@
 -- dbt considère le test réussi si cette requête ne renvoie aucune ligne.
 
 select
-    tp.tiers_payant_id,
     tp.acte_id,
-    tp.organisme,
-    tp.montant_attendu,
-    a.tarif
+    sum(tp.montant_attendu) as total_attendu,
+    max(a.tarif)            as tarif
 from {{ ref('stg_tiers_payant') }} as tp
 inner join {{ ref('stg_actes') }} as a
     on tp.acte_id = a.acte_id
-where tp.montant_attendu > a.tarif
+group by tp.acte_id
+having sum(tp.montant_attendu) > max(a.tarif)
