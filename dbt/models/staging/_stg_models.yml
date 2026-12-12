@@ -24,3 +24,19 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: stg_encaissements
+    description: Un paiement reçu pour un acte.
+    columns:
+      - name: encaissement_id
+        data_tests:
+          - unique
+          - not_null
+      - name: moyen
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['CB', 'CHEQUE', 'ESPECES']
+      - name: montant
+        data_tests:
+          - not_null
