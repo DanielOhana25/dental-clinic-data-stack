@@ -40,3 +40,23 @@ models:
       - name: montant
         data_tests:
           - not_null
+
+  - name : stg_tiers_payant
+    description : un tiers payant pour un acte
+    columns:
+      - name : tiers_payant_id
+        data_tests:
+          - unique
+          - not_null
+      - name: acte_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_actes')
+                field: acte_id        
+      - name : organisme
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SECU', 'MUTUELLE']
