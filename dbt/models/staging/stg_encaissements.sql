@@ -16,7 +16,8 @@ select
       when upper(trim(moyen)) in ('ESPECES','ESPÈCES') then 'ESPECES'
       else upper(trim(moyen))
     end                                        as moyen,
-    abs(cast(montant as decimal(10, 2)))       as montant
+    abs(cast(montant as decimal(10, 2)))       as montant,
+    cast(montant as decimal(10, 2)) < 0       as montant_corrige
 
 from source
    

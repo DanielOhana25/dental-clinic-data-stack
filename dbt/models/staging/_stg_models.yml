@@ -16,6 +16,12 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: patient_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_patients')
+                field: patient_id
 
   - name: stg_patients
     description: Un patient du cabinet.
