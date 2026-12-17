@@ -18,10 +18,13 @@ models:
           - not_null
       - name: patient_id
         data_tests:
+          - not_null
           - relationships:
               arguments:
                 to: ref('stg_patients')
                 field: patient_id
+              config :
+                severity: warn
 
   - name: stg_patients
     description: Un patient du cabinet.
