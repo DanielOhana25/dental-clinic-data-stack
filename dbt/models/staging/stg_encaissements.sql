@@ -11,6 +11,7 @@ select
     cast(encaissement_id as integer)           as encaissement_id,
     cast(acte_id as integer)                   as acte_id,
     cast(date_encaissement as date)            as date_encaissement,
+    date_encaissement is null                  as date_encaissement_manquante,
     case
       when upper(trim(moyen)) in ('CB','CARTE')   then 'CB'
       when upper(trim(moyen)) in ('ESPECES','ESPÈCES') then 'ESPECES'
