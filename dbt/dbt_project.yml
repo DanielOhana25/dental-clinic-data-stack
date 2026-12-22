@@ -10,6 +10,9 @@ models:
     staging:
       +materialized: view   # staging = simples vues, rien n'est stocké
 
+    marts:
+      +materialized: table  # marts = tables persistantes, stockées dans la warehouse
+
 seeds:
   cabinet:
     +schema: raw            # les CSV atterrissent dans un schéma "raw"
