@@ -6,3 +6,19 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name : fct_actes
+    description : Fait reference au actes realise, un acte par ligne.
+    columns:
+      - name: acte_id
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+

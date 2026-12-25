@@ -17,7 +17,6 @@ final as (
     coalesce(p.patient_id, -1) as patient_id,
     -- for patient not found
     p.patient_id is null as patient_inconnu,
-    a.patient_id,
     a.praticien_id,
     a.date_acte,
     a.date_acte_manquante,
