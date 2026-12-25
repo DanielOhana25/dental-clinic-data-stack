@@ -21,4 +21,21 @@ models:
               arguments:
                 to: ref('dim_patients')
                 field: patient_id
+  
+  - name : fct_encaissements
+    description : Fait reference aux encaissements, un encaissement par ligne.
+    columns:
+      - name: encaissement_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name : dim_praticiens
+    description : Un praticien du cabinet, une ligne par praticien.
+    columns:
+      - name: praticien_id
+        data_tests:
+          - unique
+          - not_null  
+
 
