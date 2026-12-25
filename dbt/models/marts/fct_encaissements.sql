@@ -6,7 +6,7 @@ with encasissements as (
 -- fct_actes et pas stg_actes : patient_id y est déjà corrigé (-1)
 actes as(
     select *
-    from {{ref('stg_actes')}}
+    from {{ref('fct_actes')}}
 ),
 
 final as ( 

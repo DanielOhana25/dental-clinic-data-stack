@@ -29,6 +29,27 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: acte_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_actes')
+                field: acte_id
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+      - name: praticien_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_praticiens')
+                field: praticien_id
 
   - name : dim_praticiens
     description : Un praticien du cabinet, une ligne par praticien.
@@ -38,4 +59,31 @@ models:
           - unique
           - not_null  
 
-
+  - name : fct_tiers_payant
+    description : Fait reference aux tiers payants, un tiers payant par ligne.
+    columns:
+      - name: tiers_payant_id
+        data_tests:
+          - unique
+          - not_null
+      - name: acte_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_actes')
+                field: acte_id
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patients')
+                field: patient_id
+      - name: praticien_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_praticiens')
+                field: praticien_id
