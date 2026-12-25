@@ -1,0 +1,6 @@
+# Le build n'a besoin que du Dockerfile : on n'envoie pas le reste à Docker.
+logs/
+dags/
+config/
+plugins/
+.env
