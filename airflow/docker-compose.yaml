@@ -81,6 +81,11 @@ x-airflow-common:
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
     - ${AIRFLOW_PROJ_DIR:-.}/config:/opt/airflow/config
     - ${AIRFLOW_PROJ_DIR:-.}/plugins:/opt/airflow/plugins
+    # Projet cabinet : dbt, scripts et data montés côte à côte sous /opt/airflow
+    # (le chemin relatif ../data/cabinet.duckdb du profiles.yml reste donc valable)
+    - ../dbt:/opt/airflow/dbt
+    - ../scripts:/opt/airflow/scripts
+    - ../data:/opt/airflow/data
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
